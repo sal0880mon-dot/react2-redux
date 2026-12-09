@@ -1,3 +1,5 @@
+import AsyncTodoUserWithRedux from "./pages/AsyncTodoUserWithRedux"
+import AsyncTodoWithRedux from "./pages/AsyncTodoWithRedux"
 import CounterRedux from "./pages/CounterRedux"
 import TodoRedux from "./pages/TodoRedux"
 import TodoRedux2 from "./pages/TodoRedux2"
@@ -7,19 +9,29 @@ import TodoRedux5 from "./pages/TodoRedux5"
 
 const App = () => {
   return (
+    <>
     <div>
       <CounterRedux/>
-      <br />
+      <hr />
       <TodoRedux/>
-      <br />
+      <hr />
       <TodoRedux2/>
-      <br />
+      <hr />
       <TodoRedux3/>
-      <br />
+      <hr />
       <TodoRedux4/>
-      <br />
+      <hr />
       <TodoRedux5/>
     </div>
+
+    <hr />
+
+    <div>
+      <AsyncTodoWithRedux/>
+      <hr />
+      <AsyncTodoUserWithRedux/>
+    </div>
+    </>
   )
 }
 
