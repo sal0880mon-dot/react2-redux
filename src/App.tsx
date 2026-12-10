@@ -1,36 +1,34 @@
-import AsyncTodoUserWithRedux from "./pages/AsyncTodoUserWithRedux"
-import AsyncTodoWithRedux from "./pages/AsyncTodoWithRedux"
-import CounterRedux from "./pages/CounterRedux"
-import TodoRedux from "./pages/TodoRedux"
-import TodoRedux2 from "./pages/TodoRedux2"
-import TodoRedux3 from "./pages/TodoRedux3"
-import TodoRedux4 from "./pages/TodoRedux4"
-import TodoRedux5 from "./pages/TodoRedux5"
+import { lazy, Suspense } from "react"
+import Home from "./bigShotsPages/Home"
+import { createBrowserRouter, RouterProvider } from "react-router"
+import Layout from "./bigShotsPages/Layout"
+
+const ReduxSyncTodos=lazy(()=>import('./bigShotsPages/ReduxSyncTodos'))
+
+const router=createBrowserRouter([
+  {
+    path:'/',
+    element:<Layout/>,
+    children:[
+      {
+        index:true,
+        element:<Home/>
+      },
+      {
+        path:'todos',
+        element:<ReduxSyncTodos/>
+      }
+    ]
+  }
+])
 
 const App = () => {
+
   return (
     <>
-    <div>
-      <CounterRedux/>
-      <hr />
-      <TodoRedux/>
-      <hr />
-      <TodoRedux2/>
-      <hr />
-      <TodoRedux3/>
-      <hr />
-      <TodoRedux4/>
-      <hr />
-      <TodoRedux5/>
-    </div>
-
-    <hr />
-
-    <div>
-      <AsyncTodoWithRedux/>
-      <hr />
-      <AsyncTodoUserWithRedux/>
-    </div>
+      <Suspense fallback={<h1>Loading...</h1>}>
+        <RouterProvider router={router}/>
+      </Suspense>
     </>
   )
 }

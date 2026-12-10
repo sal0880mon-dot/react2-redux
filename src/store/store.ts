@@ -2,7 +2,6 @@ import { configureStore } from '@reduxjs/toolkit'
 import counterReducer from '../reducers/counter'
 import todoReducer from '../reducers/todo'
 import asyncTodoReducer from '../reducers/asyncTodo'
-import asyncTodoUsersSlice  from '../reducers/asyncTodoUsers'
 
 export const store = configureStore({
     reducer: {
@@ -10,7 +9,6 @@ export const store = configureStore({
         todo: todoReducer,
         todo2: todoReducer,
         asyncTodo: asyncTodoReducer,
-        asyncTodoUsers: asyncTodoUsersSlice
     }
 })
 

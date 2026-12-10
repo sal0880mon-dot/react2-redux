@@ -1,71 +1,80 @@
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { getData, addData, editData, deleteData } from "../reducers/asyncTodo"
-import type { RootState, AppDispatch } from "../store/store"
+import { addData, deleteData, getData, getUser } from "../reducers/asyncTodo"
+import { Button } from "../components/ui/button"
 
 const AsyncTodoWithRedux = () => {
-  const data = useSelector((store: RootState) => store.asyncTodo.data)
-  const dispatch = useDispatch<AppDispatch>()
+  const { data, users, totalPages } = useSelector((store) => store.asyncTodo)
+  const dispatch = useDispatch()
 
-  const [name, setName] = useState("")
-  const [description, setDescription] = useState("")
-  const [editId, setEditId] = useState<number | null>(null)
+  const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
 
   useEffect(() => {
-    dispatch(getData())
-  }, [dispatch])
+    dispatch(getData({ search, page }))
+    dispatch(getUser())
+  }, [dispatch, search, page])
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleDelete = (id) => {
+    dispatch(deleteData(id))
+  }
 
-    const user = { name, description }
-
-    if (editId === null) {
-      dispatch(addData(user))
-    } else {
-      dispatch(editData({ id: editId, ...user }))
-      setEditId(null)
-    }
-
-    setName("")
-    setDescription("")
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const formData = new FormData()
+    formData.append('images', event.target.images.files[0])
+    formData.append('name', event.target.name.value)
+    formData.append('description', event.target.description.value)
+    formData.append('userId', event.target.userId.value)
+    dispatch(addData(formData))
   }
 
   return (
     <div>
       <form onSubmit={handleSubmit}>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Name"
-        />
-        <input
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="Description"
-        />
-        <button type="submit">
-          {editId === null ? "save" : "update"}
-        </button>
+        <input type="file" name="images" />
+        <input type="text" placeholder="name" name="name" />
+        <input type="text" placeholder="description" name="description" />
+        <select name="userId">
+          {
+            users.map((el) => {
+              return <option value={el.id}>
+                {el.name}
+              </option>
+            })
+          }
+        </select>
+        <Button type="submit">add</Button>
       </form>
+
+      <input type="search" placeholder="search" value={search} onChange={e => { setSearch(e.target.value), setPage(1) }} />
 
       {
         data.map((el) => (
           <div key={el.id}>
+            <img src={el.images} alt="" />
             <h1>{el.name}</h1>
             <p>{el.description}</p>
-            <button onClick={() => dispatch(deleteData(el.id))}>
-              Delete
-            </button>
-            <button onClick={() => {
-              setEditId(el.id)
-              setName(el.name)
-              setDescription(el.description)
-            }}>
-              Edit
-            </button>
+            <button onClick={() => handleDelete(el.id)}>delete</button>
           </div>
         ))}
+
+      <div>
+        <Button
+          disabled={page === 1}
+          onClick={() => setPage(page - 1)}
+        >
+          Previous
+        </Button>
+        <span>{page} / {totalPages}</span>
+
+        <Button
+          disabled={page === totalPages}
+          onClick={() => setPage(page + 1)}
+        >
+          Next
+        </Button>
+      </div>
     </div>
   )
 }
