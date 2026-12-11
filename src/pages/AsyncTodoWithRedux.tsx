@@ -55,6 +55,8 @@ const AsyncTodoWithRedux = () => {
             <img src={el.images} alt="" />
             <h1>{el.name}</h1>
             <p>{el.description}</p>
+            <input type="checkbox" value={el.isCompleted}/>
+            <p>{el.isCompleted?'completed':'unCompleted'}</p>
             <button onClick={() => handleDelete(el.id)}>delete</button>
           </div>
         ))}
