@@ -1,10 +1,13 @@
-import AsyncTodoWithRedux from "../pages/AsyncTodoWithRedux"
+// import AsyncTodoWithRedux from "../pages/AsyncTodoWithRedux"
+
+import AllStateMenegment from "./AllStateMenegment"
 
 const Home = () => {
   return (
     <div>
         <h1>Home</h1>
-        <AsyncTodoWithRedux/>
+        <AllStateMenegment/>
+        {/* <AsyncTodoWithRedux/> */}
     </div>
   )
 }
